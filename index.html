@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Limestone Ridge Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F8F4EC;
+    --limestone: #E8E0D0;
+    --sage: #6B8E6B;
+    --deep-sage: #3D5A3D;
+    --terracotta: #C17A4A;
+    --rust: #A65D3F;
+    --dark: #2C2A26;
+    --text: #3A372F;
+    --muted: #7A7468;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(248, 244, 236, 0.94);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(193, 122, 74, 0.12);
+    padding: 0.9rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .logo img { height: 36px; width: auto; border-radius: 4px; }
+  .logo span { color: var(--terracotta); }
+  nav a {
+    margin-left: 2rem;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--terracotta); }
+  .hero {
+    position: relative;
+    height: 88vh;
+    min-height: 580px;
+    background: url('images/hero.jpg') center/cover no-repeat;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    color: white;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(44,42,38,0.25) 0%, rgba(44,42,38,0.6) 100%);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 860px; padding: 2rem; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.9rem, 6.5vw, 4.8rem);
+    font-weight: 700;
+    line-height: 1.08;
+    margin-bottom: 1.1rem;
+    text-shadow: 0 3px 16px rgba(0,0,0,0.45);
+  }
+  .hero p {
+    font-size: 1.28rem;
+    font-weight: 300;
+    max-width: 660px;
+    margin: 0 auto 2.2rem;
+    opacity: 0.96;
+  }
+  .btn {
+    display: inline-block;
+    background: var(--terracotta);
+    color: white;
+    padding: 0.9rem 2.1rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.25s;
+    box-shadow: 0 4px 14px rgba(193,122,74,0.35);
+  }
+  .btn:hover { background: var(--rust); transform: translateY(-2px); }
+  section { padding: 5.5rem 2rem; max-width: 1140px; margin: 0 auto; }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.75rem;
+    text-align: center;
+    margin-bottom: 0.8rem;
+    color: var(--dark);
+  }
+  .subtitle {
+    text-align: center;
+    color: var(--muted);
+    max-width: 680px;
+    margin: 0 auto 3.2rem;
+    font-size: 1.12rem;
+  }
+  .apps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2.2rem;
+  }
+  .card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 36px rgba(44,42,38,0.07);
+    transition: transform 0.35s, box-shadow 0.35s;
+    border: 1px solid rgba(232, 224, 208, 0.9);
+  }
+  .card:hover { transform: translateY(-10px); box-shadow: 0 22px 48px rgba(44,42,38,0.13); }
+  .card-img {
+    height: 210px;
+    background: linear-gradient(135deg, var(--sage), var(--deep-sage));
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.85rem;
+    font-weight: 600;
+  }
+  .card-body { padding: 1.9rem; }
+  .card h3 { font-family: 'Playfair Display', serif; font-size: 1.55rem; margin-bottom: 0.8rem; }
+  .card p { color: var(--muted); margin-bottom: 1.4rem; }
+  .card a { color: var(--terracotta); font-weight: 600; text-decoration: none; }
+  .card a:hover { text-decoration: underline; }
+  .about {
+    background: linear-gradient(to bottom, var(--cream), #f0e9dc);
+    border-radius: 28px;
+    padding: 4.5rem 3.5rem;
+    text-align: center;
+    margin: 3rem auto;
+    max-width: 1100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .about::before {
+    content: '';
+    position: absolute; top: 0; right: 0; width: 280px; height: 280px;
+    background: url('images/limestone-texture.jpg') center/cover;
+    opacity: 0.12;
+    border-radius: 0 28px 0 50%;
+  }
+  .contact {
+    background: var(--dark);
+    color: #E8E0D0;
+    text-align: center;
+    padding: 5rem 2rem;
+    border-radius: 28px;
+    margin: 2rem auto 4rem;
+    max-width: 1100px;
+  }
+  .contact h2 { color: #F8F4EC; }
+  .contact a { color: var(--terracotta); font-size: 1.35rem; font-weight: 600; text-decoration: none; }
+  .contact a:hover { text-decoration: underline; }
+  .contact p { margin-top: 1rem; opacity: 0.85; }
+  footer {
+    background: var(--dark);
+    color: #E8E0D0;
+    text-align: center;
+    padding: 2.2rem 1rem;
+    font-size: 0.92rem;
+  }
+  footer a { color: var(--terracotta); text-decoration: none; }
+  @media (max-width: 768px) {
+    header { padding: 0.9rem 1.2rem; }
+    nav { display: none; }
+    .hero { height: 75vh; }
+    section { padding: 3.5rem 1.2rem; }
+    .about, .contact { padding: 3rem 1.5rem; border-radius: 18px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <a href="#home" class="logo">
+    <img src="images/logo.png" alt="Limestone Ridge Labs">
+    Limestone Ridge <span>Labs</span>
+  </a>
+  <nav>
+    <a href="#apps">Apps</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Software rooted in the Texas Hill Country</h1>
+    <p>Limestone Ridge Labs designs purposeful applications that serve faith and practical living — built with care from the ridges of Medina County.</p>
+    <a href="#apps" class="btn">Explore Our Work</a>
+  </div>
+</section>
+
+<section id="apps">
+  <h2>Our Projects</h2>
+  <p class="subtitle">Tools and experiences crafted for deeper study and life in the Hill Country.</p>
+  <div class="apps-grid">
+    <div class="card">
+      <div class="card-img">Dig Into Scripture</div>
+      <div class="card-body">
+        <h3>Dig Into Scripture</h3>
+        <p>Biblical Hebrew and Greek study tools with Tanakh focus, Messianic perspectives, archaeology cross-references, and paleo-Hebrew support. Built for serious Scripture study and missionary preparation.</p>
+        <a href="https://digintoscripture.com" target="_blank">Visit Site →</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img">KitCheck Tactical</div>
+      <div class="card-body">
+        <h3>KitCheck Tactical</h3>
+        <p>Browser-based loadout builder. Lay out your kit, mark what you already own, and see open slots. Supports Civilian, Prepper, and Military profiles with age-aware buy links.</p>
+        <a href="https://kitchecktactical.com" target="_blank">Open App →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <h2>About Us</h2>
+  <p class="subtitle" style="margin-bottom:1.5rem;">Limestone Ridge Labs is an independent developer studio based in the Texas Hill Country. We create focused, high-quality applications that reflect the values of careful craftsmanship, practical utility, and rooted living.</p>
+  <p style="max-width:720px;margin:0 auto;color:var(--muted);">From the limestone ridges of Medina County, we build tools meant to last — whether for deeper engagement with Scripture or practical everyday systems. Every project is shaped by a commitment to clarity, durability, and purpose.</p>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact Us</h2>
+  <p>We welcome questions, collaboration inquiries, and feedback.</p>
+  <p style="margin-top:1.8rem;"><a href="mailto:admin@limestoneridgelabs.com">admin@limestoneridgelabs.com</a></p>
+  <p>Texas Hill Country · Medina County</p>
+</section>
+
+<footer>
+  <p>&copy; 2026 Limestone Ridge Labs · <a href="https://limestoneridgelabs.com">limestoneridgelabs.com</a></p>
+</footer>
+</body>
+</html>
