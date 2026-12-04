@@ -44,7 +44,14 @@
     letter-spacing: -0.02em;
     text-decoration: none;
   }
-  .logo img { height: 36px; width: auto; border-radius: 4px; }
+  .logo img {
+    height: 36px;
+    width: 118px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
   .logo span { color: var(--terracotta); }
   nav a {
     margin-left: 2rem;
@@ -128,6 +135,8 @@
     box-shadow: 0 10px 36px rgba(44,42,38,0.07);
     transition: transform 0.35s, box-shadow 0.35s;
     border: 1px solid rgba(232, 224, 208, 0.9);
+    display: flex;
+    flex-direction: column;
   }
   .card:hover { transform: translateY(-10px); box-shadow: 0 22px 48px rgba(44,42,38,0.13); }
   .card-img {
@@ -139,10 +148,10 @@
     font-size: 1.85rem;
     font-weight: 600;
   }
-  .card-body { padding: 1.9rem; }
+  .card-body { padding: 1.9rem; display: flex; flex-direction: column; flex: 1; }
   .card h3 { font-family: 'Playfair Display', serif; font-size: 1.55rem; margin-bottom: 0.8rem; }
   .card p { color: var(--muted); margin-bottom: 1.4rem; }
-  .card a { color: var(--terracotta); font-weight: 600; text-decoration: none; }
+  .card a { color: var(--terracotta); font-weight: 600; text-decoration: none; margin-top: auto; align-self: flex-start; }
   .card a:hover { text-decoration: underline; }
   .about {
     background: linear-gradient(to bottom, var(--cream), #f0e9dc);
@@ -186,7 +195,7 @@
   @media (max-width: 768px) {
     header { padding: 0.9rem 1.2rem; }
     .logo { font-size: clamp(1rem, 5.9vw, 1.45rem); gap: 0.5rem; white-space: nowrap; }
-    .logo img { height: 30px; }
+    .logo img { height: 28px; width: 92px; }
     nav { display: none; }
     .hero { height: auto; min-height: 75vh; }
     section { padding: 3.5rem 1.2rem; }
@@ -197,7 +206,7 @@
 <body>
 <header>
   <a href="#home" class="logo">
-    <img src="images/logo.png" alt="Limestone Ridge Labs">
+    <img src="images/logo.png" alt="">
     Limestone Ridge <span>Labs</span>
   </a>
   <nav>
@@ -224,7 +233,7 @@
       <div class="card-body">
         <h3>Dig Into Scripture</h3>
         <p>Biblical Hebrew and Greek study tools with Tanakh focus, Messianic perspectives, archaeology cross-references, and paleo-Hebrew support.</p>
-        <a href="https://omarcrodri.github.io/digintoscripture/" target="_blank">Visit Site →</a>
+        <a href="https://digscripture.com" target="_blank" rel="noopener noreferrer">Visit Site →</a>
       </div>
     </div>
     <div class="card">
@@ -232,7 +241,7 @@
       <div class="card-body">
         <h3>KitCheck Tactical</h3>
         <p>Browser-based loadout builder with Civilian, Prepper, and Military profiles and age-aware buy links.</p>
-        <a href="https://kitchecktactical.com" target="_blank">Open App →</a>
+        <a href="https://kitchecktactical.com" target="_blank" rel="noopener noreferrer">Open App →</a>
       </div>
     </div>
   </div>
